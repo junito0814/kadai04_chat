@@ -1,0 +1,226 @@
+body {
+    background-color: #141414;
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 30px;
+    text-align: center;
+    font-family: 'Noto Sans JP', sans-serif;
+}
+
+h1 {
+    color: #e50914;
+    font-size: 30px;
+    margin-bottom: 30px;
+    text-align: center;
+    font-family: 'Bebas Neue', sans-serif;
+    height: 30px;
+}
+
+#memo {
+    height: 50px;
+    width: 450px;
+    background-color: #333;
+    color: white;
+    font-size: 20px;
+}
+
+.summary {
+    display: flex;
+    gap: 20px;
+    margin: 30px 0;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+#totalMemory {
+    background-color: #333;
+    height: 100px;
+    width: 150px;
+    font-size: 30px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+#totalMemory:hover{
+    transform: scale(1.15);
+    background-color: #464646;
+}
+
+#totalCost {
+    background-color: #333;
+    height: 100px;
+    width: 150px;
+    font-size: 30px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+#totalCost:hover {
+    transform: scale(1.15);
+    background-color: #464646;
+}
+
+#averageCost {
+    background-color: #333;
+    height: 100px;
+    width: 150px;
+    font-size: 30px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+#averageCost:hover {
+    transform: scale(1.15);
+    background-color: #464646;
+}
+
+#average {
+    background-color: #333;
+    height: 100px;
+    width: 150px;
+    font-size: 30px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+#average:hover {
+    transform: scale(1.15);
+    background-color: #464646;
+}
+
+.title {
+    font-size: 20px;
+}
+
+.form {
+    background-color: #222;
+    width: 450px;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 0 auto;
+}
+
+.form div {
+    margin-bottom: 20px;
+}
+
+button {
+    background-color: #e50914;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-right: 10px;
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+input {
+    width: 95%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #333;
+    color: white;
+}
+
+#search{
+    width: 200px;
+    margin-bottom: 30px;
+}
+
+#search{
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-right: 10px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+.star {
+    font-size: 30px;
+}
+
+button:hover {
+    background-color: #ff1f1f;
+}
+
+
+.card {
+    background-color: #222;
+    padding: 20px;
+    border-radius: 10px;
+    width: 180px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#tripList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.trip {
+    background-color: #222;
+    width: 250px;
+    padding: 20px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.trip:hover {
+    transform: scale(1.05);
+    background-color: #333;
+}
+
+h3,h2 {
+    color: #e50914;
+    margin-top: 0;
+    text-align: center ;
+}
+
+#information{
+    background-color: #2e2e2e;
+    font-size: 22px;
+    gap: 300px;
+    margin-top: 20px;  
+    border-radius: 20px;  
+    width: 500px;
+    margin: 20px auto 0;
+}
+
+.Title{
+    font-size: 15px;
+}
+
+#commentBox{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: 650px;
+    margin: auto ;
+}
+
+#sendComment{
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 10px;
+    margin-right: 10px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+#commentList{
+    background-color: #2e2e2e;
+    border-radius: 20px;
+    width: 650px;
+    margin: 20px auto 0;
+}

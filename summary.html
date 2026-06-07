@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>記録</h1>
+
+    <div class="summary">
+        <div id="totalMemory"><span class="title">記録数</span><br>-</div>
+        <div id="totalCost"><span class="title">合計費用</span><br>¥-</div>
+        <div id="averageCost"><span class="title">平均費用</span><br>¥-</div>
+        <div id="average"><span class="title">評価平均</span><br>-</div>
+    </div>
+
+    <button id="clear">記録を削除</button>
+    <button id="back">登録ページへ戻る</button>
+
+    <div>
+        <label for="search">
+            <input type="text" id="search" placeholder="キーワード検索">
+        </label>
+    </div>
+
+    <div id="tripList"></div>
+
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+        import { getDatabase, ref, push, set, onChildAdded, remove, onChildRemoved }
+        from "https://www.gstatic.com/firebasejs/12.14.0/firebase-database.js";
+
+        // TODO: Add SDKs for Firebase products that you want to use
+        // https://firebase.google.com/docs/web/setup#available-libraries
+
+        // Your web app's Firebase configuration
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const dbRef = ref(db, "trips");
+
+        let count = 0;
+        let totalCost = 0;
+        let totalStar = 0;
+        let ratedCount = 0;
+
+        onChildAdded(dbRef,function(data){
+            const trip = data.val();
+
+            count++;
+            totalCost += Number(trip.cost);
+
+            if (trip.star>0){
+                totalStar += trip.star;
+                ratedCount++;
+            }
+
+            let stars = "⭐️".repeat(trip.star);
+            const key = data.key;
+
+            let h = `
+                <div class ="trip" data-key="${key}">
+                    <h3>${trip.place}</h3>
+                    <p>日付：${trip.date}</p>
+                    <p>費用：${trip.cost}</p>
+                    <p>評価：${stars}</p>
+                    <p>${trip.memo}</p>     
+                 </div>
+                 ` ;        
+                 
+                $("#tripList").prepend(h);
+                
+            $("#totalMemory").html(`<span class='title'>記録数<br></span><span>${count}</span>`);
+
+            $("#totalCost").html(`<span class='title'>合計費用 <br>¥</span> <span>${totalCost.toLocaleString()}</span>`);
+
+            $("#averageCost").html(`<span class='title'>平均費用 <br> ¥ </span> <span> ${Math.floor(totalCost/count).toLocaleString()}`);
+
+            $("#average").html(`<span class='title'>評価平均 <br> </span> <span>${ratedCount ? (totalStar/ratedCount).toFixed(1):"-"}</span>`);
+
+        });
+
+        $("#clear").on('click',function(){
+            remove(dbRef);
+
+            $("#tripList").html("");
+
+            $("#totalMemory").html(`<span class = 'title'>記録数</span><br>-`);
+            $("#totalCost").html(`<span class = 'title'>合計費用</span><br>¥-`);
+            $("#averageCost").html(`<span class = 'title'>平均費用</span><br>¥-`);
+            $("#average").html(`<span class = 'title'>評価平均</span><br>-`)
+        });
+
+    $("#back").on('click', function () {
+            window.location.href = "index.html";
+    });
+
+    $("#search").on("keyup",function(){
+        const keyword = $(this).val().toLowerCase();
+        $(".trip").each(function(){
+            const text = $(this).text().toLocaleLowerCase();
+
+            if(text.includes(keyword)){
+                $(this).show();
+            }else{
+                $(this).hide();
+            }
+        })
+    });
+
+    $(document).on('click',".trip",function(){
+        const key = $(this).data("key");
+        window.location.href=`detail.html?id=${key}`;
+    });
+
+
+    </script>
+    </body>

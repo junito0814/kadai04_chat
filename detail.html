@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <title>Document</title>
+</head>
+<body>
+
+    <div id="detail"></div>
+
+<script type="module">
+    // Import the functions you need from the SDKs you need
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+    import { getDatabase, ref, push, set, onChildAdded, remove, onChildRemoved, onValue}
+    from "https://www.gstatic.com/firebasejs/12.14.0/firebase-database.js";
+
+    // TODO: Add SDKs for Firebase products that you want to use
+    // https://firebase.google.com/docs/web/setup#available-libraries
+
+    // Your web app's Firebase configuration
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const params = new URLSearchParams(window.location.search);
+    const tripKey = params.get("id");
+    const tripRef = ref(db,`trips/${tripKey}`);
+    const commentRef = ref(db, `trips/${tripKey}/comments`);
+    const newPostRef = push(commentRef);
+
+    $(document).on('click',"#sendComment",function(data){
+        const now = new Date();
+        const newPostRef = push(commentRef);
+        const msg = {
+            time:now.toLocaleTimeString('ja-JP'),
+            comment:$("#comment").val(),
+        }         
+            set(newPostRef,msg);      
+    });
+
+    onValue(tripRef,function(data){
+        const trip = data.val();
+        let stars = "⭐️".repeat(trip.star);
+        $("#detail").html(`
+            <h1>${trip.place}</h1>
+
+            <div id="information">
+            <p><span class="Title">日付</span><br>${trip.date}</p>
+            <p><span class="Title">費用</span><br>¥${trip.cost}</p>
+            <p><span class="Title">評価</span><br>${stars}</p>
+            <p><span class="Title">感想</span><br>${trip.memo}</p>  
+            </div>
+
+            <div id="commentList" style="overflow: auto;height: 150px;"></div>
+            <div id="commentBox">
+                <input type="text" id="comment" placeholder="コメントを書く">
+                <button id="sendComment">⬆︎</button>
+            </div>
+        `)
+
+        onChildAdded(commentRef,function(data){
+            const msg = data.val();
+            let c ='<p>';
+                c+= `<small>${msg.time}</small>`;
+                c+='  :  ';
+                c+=msg.comment
+                c+='</p>';
+
+                $("#commentList").append(c);
+                $("#commentList").scrollTop($("#commentList")[0].scrollHeight);
+    });
+});
+
+</script>  
+</body>
+</html>

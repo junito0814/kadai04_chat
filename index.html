@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <title>旅行記録</title>
+</head>
+
+<body>
+    <h1>登録</h1>
+
+    <div class="form">
+        <div>
+            <label>行き先</label>
+            <input type="text" id="place" placeholder="東京、大阪など">
+        </div>
+
+        <div>
+            <label>日付</label>
+            <input type="date" id="date">
+        </div>
+
+        <div>
+            <label>費用（円）</label>
+            <input type="number" id="cost" placeholder="123456789">
+        </div>
+
+        <div id="star">
+            <label>評価</label><br>
+            <span class="star">⭐️</span>
+            <span class="star">⭐️</span>
+            <span class="star">⭐️</span>
+            <span class="star">⭐️</span>
+            <span class="star">⭐️</span>
+        </div>
+
+        <div>
+            <label>感想</label><br>
+            <textarea name="" id="memo"></textarea>
+        </div>
+    </div>
+    <div>
+        <button id="add">記録を追加</button>
+        <button id="history">記録閲覧へ</button>
+    </div>
+
+
+<script type="module">
+  // Import the functions you need from the SDKs you need
+    import {initializeApp} from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+    import { getDatabase, ref, push, set, onChildAdded, remove, onChildRemoved }
+    from "https://www.gstatic.com/firebasejs/12.14.0/firebase-database.js";
+
+    // TODO: Add SDKs for Firebase products that you want to use
+    // https://firebase.google.com/docs/web/setup#available-libraries
+
+    // Your web app's Firebase configuration
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+
+    const db = getDatabase(app);
+    const dbRef = ref(db, "trips");
+
+    let rating = 0;
+
+    $(".star").on('click', function () {
+        rating = $(".star").index(this) + 1;
+        updateStars();
+    });
+
+    function updateStars() {
+        $(".star").each(function (index) {
+            if (index < rating) {
+                $(this).css('opacity', '1');
+            } else {
+                $(this).css('opacity', '0.3');
+            }
+        });
+    }
+
+    $("#add").on('click', function () {
+        const trip = {
+            place:$("#place").val(),
+            date:$("#date").val(),
+            cost:Number($("#cost").val()),
+            star:rating,
+            memo:$("#memo").val(),  
+        }
+
+        const newPostRef = push(dbRef);
+        set(newPostRef,trip);
+
+        $("#place").val("");
+        $("#date").val(""); 
+        $("#cost").val("");
+        rating = 0;
+        updateStars();
+        $("#memo").val("");
+    });
+
+
+    $("#history").on('click', function () {
+        window.location.href = "summary.html";
+    });
+</script>
+
+</body>
+
+</html>
